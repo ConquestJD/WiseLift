@@ -1,15 +1,47 @@
 <div class="workout-card" [class.selected]="isSelected" (click)="onSelect()">
   <div class="workout-header">
-    <div class="workout-info">
-      <h3>{{workout.type}}</h3>
-      <span class="workout-date">{{workout.date}}</span>
+    <div class="workout-type-badge">
+      <i class="fas fa-dumbbell"></i>
+      <span>{{workout.type}}</span>
     </div>
-    <button class="delete-btn" (click)="onDelete($event)">
+    <button class="delete-btn" (click)="onDelete($event)" title="Eliminar entrenamiento">
       <i class="fas fa-trash"></i>
     </button>
   </div>
-  <div class="workout-summary">
-    <span><i class="fas fa-dumbbell"></i> {{workout.exercises.length}} ejercicios</span>
-    <span><i class="fas fa-layer-group"></i> {{getTotalSets()}} series</span>
+  
+  <div class="workout-content">
+    <div class="workout-date">
+      <i class="fas fa-calendar-alt"></i>
+      <span>{{workout.date | date:'dd MMM yyyy'}}</span>
+    </div>
+    
+    <div class="workout-stats">
+      <div class="stat-item">
+        <div class="stat-icon">
+          <i class="fas fa-list"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number">{{workout.exercises.length}}</span>
+          <span class="stat-label">Ejercicios</span>
+        </div>
+      </div>
+      
+      <div class="stat-item">
+        <div class="stat-icon">
+          <i class="fas fa-layer-group"></i>
+        </div>
+        <div class="stat-info">
+          <span class="stat-number">{{getTotalSets()}}</span>
+          <span class="stat-label">Series</span>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+  <div class="workout-footer" *ngIf="isSelected">
+    <div class="selected-indicator">
+      <i class="fas fa-check-circle"></i>
+      <span>Seleccionado</span>
+    </div>
   </div>
 </div>

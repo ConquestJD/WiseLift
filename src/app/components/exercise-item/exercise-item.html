@@ -1,33 +1,55 @@
 <div class="exercise-item">
-  <div class="exercise-info" (click)="showDetails = !showDetails">
-    <h3>{{exercise.name}}</h3>
-    <div class="exercise-details">
-      <span>{{exercise.series.length}} series</span>
+  <div class="exercise-header">
+    <div class="exercise-main" (click)="showDetails = !showDetails">
+      <div class="exercise-icon">
+        <i class="fas fa-dumbbell"></i>
+      </div>
+      <div class="exercise-info">
+        <h3>{{exercise.name}}</h3>
+        <div class="exercise-summary">
+          <span class="series-count">
+            <i class="fas fa-layer-group"></i>
+            {{exercise.series.length}} series
+          </span>
+          <span class="expand-indicator" [class.expanded]="showDetails">
+            <i class="fas fa-chevron-down"></i>
+          </span>
+        </div>
+      </div>
     </div>
-  </div>
-  
-  <div class="exercise-actions">
-    <button class="delete-btn" (click)="onDelete()">
+    
+    <button class="delete-btn" (click)="onDelete()" title="Eliminar ejercicio">
       <i class="fas fa-trash"></i>
     </button>
   </div>
 
-  <div class="series-table" *ngIf="showDetails">
-    <table>
-      <thead>
-        <tr>
-          <th>Serie</th>
-          <th>Reps</th>
-          <th>Peso (kg)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr *ngFor="let serie of exercise.series; let i = index">
-          <td>{{i + 1}}</td>
-          <td>{{serie.reps}}</td>
-          <td>{{serie.weight}}</td>
-        </tr>
-      </tbody>
-    </table>
+  <div class="series-details" *ngIf="showDetails" [@slideDown]>
+    <div class="series-header">
+      <h4><i class="fas fa-list"></i> Detalles de Series</h4>
+    </div>
+    
+    <div class="series-grid">
+      <div class="series-item" *ngFor="let serie of exercise.series; let i = index">
+        <div class="series-number">
+          <span>{{i + 1}}</span>
+        </div>
+        <div class="series-data">
+          <div class="data-item">
+            <i class="fas fa-repeat"></i>
+            <span class="data-value">{{serie.reps}}</span>
+            <span class="data-label">reps</span>
+          </div>
+          <div class="data-item">
+            <i class="fas fa-weight-hanging"></i>
+            <span class="data-value">{{serie.weight}}</span>
+            <span class="data-label">kg</span>
+          </div>
+        </div>
+        <div class="series-rm">
+          <span class="rm-value">{{calculateRM(serie.reps, serie.weight).toFixed(1)}}</span>
+          <span class="rm-label">1RM est.</span>
+        </div>
+      </div>
+    </div>
   </div>
 </div>
