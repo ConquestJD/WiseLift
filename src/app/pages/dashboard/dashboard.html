@@ -1,74 +1,159 @@
-<div class="dashboard-container">
+<div class="dashboard-container" [class.dark-mode]="isDarkMode">
   <app-sidenav></app-sidenav>
   
   <main class="dashboard-content">
-    <header class="dashboard-header">
-      <h1><i class="fas fa-tachometer-alt"></i> Dashboard</h1>
-      <p class="welcome-message">¡Bienvenido de nuevo! Aquí está tu progreso</p>
+    <header class="dashboard-header" [class.dark-mode]="isDarkMode">
+      <div class="header-content">
+        <h1 [class.dark-mode]="isDarkMode"><i class="fas fa-tachometer-alt" [class.dark-mode]="isDarkMode"></i> Dashboard</h1>
+        <p class="welcome-message" [class.dark-mode]="isDarkMode">¡Bienvenido de nuevo! Aquí está tu progreso</p>
+      </div>
+      <div class="header-actions">
+        <button class="btn-primary quick-workout" [class.dark-mode]="isDarkMode" routerLink="/workouts">
+          <i class="fas fa-plus"></i>
+          Entrenamiento Rápido
+        </button>
+      </div>
     </header>
 
     <div class="dashboard-grid">
-      <!-- Progress Overview Card -->
-      <div class="card progress-overview">
-        <h2><i class="fas fa-chart-line"></i> Progreso General</h2>
-        <div class="level-progress">
-          <div class="level-info">
-            <span class="current-level">Nivel {{progressData.currentLevel}}</span>
-            <div class="progress-bar">
-              <div class="progress" [style.width.%]="progressData.nextLevelProgress"></div>
-            </div>
-            <span class="next-level">Nivel {{progressData.currentLevel + 1}}</span>
-          </div>
-          <div class="progress-stats">
-            <div class="stat">
+      <!-- Quick Stats Card -->
+      <div class="card quick-stats" [class.dark-mode]="isDarkMode">
+        <div class="card-header" [class.dark-mode]="isDarkMode">
+          <h2 [class.dark-mode]="isDarkMode"><i class="fas fa-bolt" [class.dark-mode]="isDarkMode"></i> Estadísticas Rápidas</h2>
+        </div>
+        <div class="stats-grid">
+          <div class="quick-stat" [class.dark-mode]="isDarkMode">
+            <div class="stat-icon">
               <i class="fas fa-dumbbell"></i>
-              <span class="stat-value">{{progressData.totalWorkouts}}</span>
-              <span class="stat-label">Entrenamientos totales</span>
             </div>
-            <div class="stat">
+            <div class="stat-info">
+              <span class="stat-number" [class.dark-mode]="isDarkMode">{{progressData.totalWorkouts}}</span>
+              <span class="stat-text" [class.dark-mode]="isDarkMode">Entrenamientos totales</span>
+            </div>
+          </div>
+          <div class="quick-stat" [class.dark-mode]="isDarkMode">
+            <div class="stat-icon">
               <i class="fas fa-calendar-week"></i>
-              <span class="stat-value">{{progressData.thisWeekWorkouts}}</span>
-              <span class="stat-label">Esta semana</span>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number" [class.dark-mode]="isDarkMode">{{progressData.thisWeekWorkouts}}</span>
+              <span class="stat-text" [class.dark-mode]="isDarkMode">Esta semana</span>
+            </div>
+          </div>
+          <div class="quick-stat" [class.dark-mode]="isDarkMode">
+            <div class="stat-icon">
+              <i class="fas fa-fire"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number" [class.dark-mode]="isDarkMode">{{progressData.totalWorkouts * 45}}</span>
+              <span class="stat-text" [class.dark-mode]="isDarkMode">Minutos totales</span>
+            </div>
+          </div>
+          <div class="quick-stat" [class.dark-mode]="isDarkMode">
+            <div class="stat-icon">
+              <i class="fas fa-trophy"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-number" [class.dark-mode]="isDarkMode">{{achievements.length}}</span>
+              <span class="stat-text" [class.dark-mode]="isDarkMode">Logros</span>
             </div>
           </div>
         </div>
       </div>
 
       <!-- Recent Workouts Card -->
-      <div class="card recent-workouts">
-        <h2><i class="fas fa-history"></i> Últimos Entrenamientos</h2>
+      <div class="card recent-workouts" [class.dark-mode]="isDarkMode">
+        <div class="card-header" [class.dark-mode]="isDarkMode">
+          <h2 [class.dark-mode]="isDarkMode"><i class="fas fa-history" [class.dark-mode]="isDarkMode"></i> Últimos Entrenamientos</h2>
+          <a href="/workouts" class="view-all-btn" [class.dark-mode]="isDarkMode">
+            <i class="fas fa-arrow-right"></i>
+            Ver todos
+          </a>
+        </div>
         <div class="workout-list">
-          <div class="workout-item" *ngFor="let workout of recentWorkouts">
-            <div class="workout-info">
-              <h3>{{workout.name}}</h3>
-              <p class="workout-date">{{workout.date}}</p>
+          <div class="workout-item" [class.dark-mode]="isDarkMode" *ngFor="let workout of recentWorkouts; let i = index" 
+               [style.animation-delay]="i * 0.1 + 's'">
+            <div class="workout-main">
+              <div class="workout-icon" [class.dark-mode]="isDarkMode">
+                <i class="fas fa-dumbbell"></i>
+              </div>
+              <div class="workout-info">
+                <h3 [class.dark-mode]="isDarkMode">{{workout.name}}</h3>
+                <p class="workout-date" [class.dark-mode]="isDarkMode">{{workout.date | date:'dd MMM yyyy'}}</p>
+              </div>
             </div>
             <div class="workout-details">
-              <span class="detail">
-                <i class="fas fa-clock"></i>
-                {{workout.duration}}
-              </span>
-              <span class="detail">
-                <i class="fas fa-dumbbell"></i>
-                {{workout.exercises}} ejercicios
-              </span>
+              <div class="detail" [class.dark-mode]="isDarkMode">
+                <i class="fas fa-clock" [class.dark-mode]="isDarkMode"></i>
+                <span>{{workout.duration}}</span>
+              </div>
+              <div class="detail" [class.dark-mode]="isDarkMode">
+                <i class="fas fa-list" [class.dark-mode]="isDarkMode"></i>
+                <span>{{workout.exercises}} ejercicios</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="card-footer" [class.dark-mode]="isDarkMode">
+          <button class="btn-secondary full-width" [class.dark-mode]="isDarkMode" routerLink="/workouts">
+            <i class="fas fa-plus"></i>
+            Nuevo Entrenamiento
+          </button>
+        </div>
+      </div>
+
+      <!-- Achievements Card -->
+      <div class="card achievements" [class.dark-mode]="isDarkMode">
+        <div class="card-header" [class.dark-mode]="isDarkMode">
+          <h2 [class.dark-mode]="isDarkMode"><i class="fas fa-trophy" [class.dark-mode]="isDarkMode"></i> Logros Recientes</h2>
+          <div class="achievement-count" [class.dark-mode]="isDarkMode">{{achievements.length}}</div>
+        </div>
+        <div class="achievement-list">
+          <div class="achievement-item" [class.dark-mode]="isDarkMode" *ngFor="let achievement of achievements; let i = index"
+               [style.animation-delay]="i * 0.15 + 's'">
+            <div class="achievement-icon">
+              <i class="fas fa-medal"></i>
+            </div>
+            <div class="achievement-info">
+              <h3 [class.dark-mode]="isDarkMode">{{achievement.title}}</h3>
+              <p [class.dark-mode]="isDarkMode">{{achievement.description}}</p>
+              <span class="achievement-date" [class.dark-mode]="isDarkMode">{{achievement.date | date:'dd MMM'}}</span>
+            </div>
+            <div class="achievement-badge">
+              <i class="fas fa-star"></i>
             </div>
           </div>
         </div>
       </div>
 
-      <!-- Achievements Card -->
-      <div class="card achievements">
-        <h2><i class="fas fa-trophy"></i> Logros Recientes</h2>
-        <div class="achievement-list">
-          <div class="achievement-item" *ngFor="let achievement of achievements">
-            <div class="achievement-icon">
-              <i class="fas fa-medal"></i>
+      <!-- Weekly Goal Card -->
+      <div class="card weekly-goal" [class.dark-mode]="isDarkMode">
+        <div class="card-header" [class.dark-mode]="isDarkMode">
+          <h2 [class.dark-mode]="isDarkMode"><i class="fas fa-bullseye" [class.dark-mode]="isDarkMode"></i> Meta Semanal</h2>
+        </div>
+        <div class="goal-content">
+          <div class="goal-progress">
+            <div class="goal-circle">
+              <svg viewBox="0 0 36 36" class="circular-chart">
+                <path class="circle-bg" [class.dark-mode]="isDarkMode"
+                      d="M18 2.0845
+                         a 15.9155 15.9155 0 0 1 0 31.831
+                         a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                <path class="circle"
+                      [style.stroke-dasharray]="(progressData.thisWeekWorkouts / 5) * 100 + ', 100'"
+                      d="M18 2.0845
+                         a 15.9155 15.9155 0 0 1 0 31.831
+                         a 15.9155 15.9155 0 0 1 0 -31.831"/>
+                <text x="18" y="20.35" class="percentage" [class.dark-mode]="isDarkMode">{{progressData.thisWeekWorkouts}}/5</text>
+              </svg>
             </div>
-            <div class="achievement-info">
-              <h3>{{achievement.title}}</h3>
-              <p>{{achievement.description}}</p>
-              <span class="achievement-date">{{achievement.date}}</span>
+            <div class="goal-info">
+              <h3 [class.dark-mode]="isDarkMode">Entrenamientos Semanales</h3>
+              <p [class.dark-mode]="isDarkMode">{{5 - progressData.thisWeekWorkouts}} entrenamientos restantes</p>
+              <div class="goal-streak">
+                <i class="fas fa-fire"></i>
+                <span>Racha de 3 semanas</span>
+              </div>
             </div>
           </div>
         </div>
