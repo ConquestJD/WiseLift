@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule, ReactiveFormsModule, FormBuilder, FormGroup, Validators, FormArray } from '@angular/forms';
 import { Sidenav } from '../../components/sidenav/sidenav';
@@ -30,10 +30,12 @@ interface Workout {
   templateUrl: './workouts.html',
   styleUrl: './workouts.css'
 })
-export class Workouts {
+export class Workouts implements OnInit, OnDestroy {
   showNewWorkoutForm = false;
   selectedWorkout: Workout | null = null;
   isCustomExercise: boolean = false;
+  isDarkMode = false;
+  private storageListener: any;
 
   workoutTypes = [
     'Full Body',
@@ -200,11 +202,43 @@ export class Workouts {
 
     this.exerciseForm = this.fb.group({
       name: ['', Validators.required],
-      series: this.fb.array([])
+      series: this.fb.array([
+        this.fb.group({
+          reps: ['', Validators.required],
+          weight: ['', Validators.required]
+        })
+      ])
     });
+  }
 
-    // Add initial series
-    this.addSeries();
+  ngOnInit() {
+    this.checkTheme();
+    this.storageListener = this.onStorageChange.bind(this);
+    window.addEventListener('storage', this.storageListener);
+    this.setupThemeWatcher();
+  }
+
+  ngOnDestroy() {
+    window.removeEventListener('storage', this.storageListener);
+  }
+
+  private onStorageChange(event: StorageEvent) {
+    if (event.key === 'theme') {
+      this.checkTheme();
+    }
+  }
+
+  private checkTheme() {
+    if (typeof localStorage !== 'undefined') {
+      const savedTheme = localStorage.getItem('theme');
+      this.isDarkMode = savedTheme === 'dark';
+    }
+  }
+
+  private setupThemeWatcher() {
+    setInterval(() => {
+      this.checkTheme();
+    }, 100);
   }
 
   get seriesArray() {
