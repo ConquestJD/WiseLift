@@ -1,70 +1,254 @@
-<div class="profile-container">
+<div class="profile-container" [class.dark-mode]="isDarkMode">
     <app-sidenav></app-sidenav>
-    <div class="profile-content">
-        <mat-card class="profile-card">
-            <div class="profile-header">
-            <div class="avatar-container">
-                <img [src]="user.avatar" alt="Profile Avatar" class="profile-avatar">
-                <button mat-icon-button class="change-avatar-btn" (click)="triggerFileInput()">
-                <mat-icon>photo_camera</mat-icon>
+    
+    <main class="profile-content" [class.dark-mode]="isDarkMode">
+        <header class="profile-header" [class.dark-mode]="isDarkMode">
+            <div class="header-content">
+                <h1 [class.dark-mode]="isDarkMode"><i class="fas fa-user-circle" [class.dark-mode]="isDarkMode"></i> Mi Perfil</h1>
+                <p class="welcome-message" [class.dark-mode]="isDarkMode">Gestiona tu información personal y revisa tus estadísticas</p>
+            </div>
+            <div class="header-actions">
+                <button class="btn-primary edit-profile-btn" [class.dark-mode]="isDarkMode" (click)="toggleEditMode()">
+                    <i class="fas fa-edit"></i> {{ isEditMode ? 'Guardar Cambios' : 'Editar Perfil' }}
                 </button>
-                <input type="file" id="avatarInput" hidden (change)="onFileSelected($event)" accept="image/*">
             </div>
-            <h1>{{ user.name }}</h1>
+        </header>
+
+        <div class="profile-grid">
+            <!-- Personal Info Card -->
+            <div class="card profile-info-card" [class.dark-mode]="isDarkMode">
+                <div class="card-header" [class.dark-mode]="isDarkMode">
+                    <h2 [class.dark-mode]="isDarkMode"><i class="fas fa-user" [class.dark-mode]="isDarkMode"></i> Información Personal</h2>
+                </div>
+                
+                <div class="profile-avatar-section" [class.dark-mode]="isDarkMode">
+                    <div class="avatar-container">
+                        <div class="profile-avatar">
+                            <i class="fas fa-user"></i>
+                        </div>
+                        <button class="avatar-edit-btn" (click)="triggerFileInput()" *ngIf="isEditMode">
+                            <i class="fas fa-camera"></i>
+                        </button>
+                        <input type="file" id="avatarInput" hidden (change)="onFileSelected($event)" accept="image/*">
+                    </div>
+                    
+                    <div class="user-basic-info">
+                        <h3 *ngIf="!isEditMode">{{ user.name }}</h3>
+                        <input 
+                            *ngIf="isEditMode" 
+                            type="text" 
+                            [(ngModel)]="user.name" 
+                            class="profile-input"
+                            placeholder="Nombre completo">
+                        
+                        <div class="user-level">
+                            <i class="fas fa-trophy"></i>
+                            <span>Nivel {{ user.level || 5 }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="info-grid">
+                    <div class="info-item">
+                        <div class="info-label">
+                            <i class="fas fa-birthday-cake"></i>
+                            <span>Edad</span>
+                        </div>
+                        <div class="info-value" *ngIf="!isEditMode">{{ user.age || 25 }} años</div>
+                        <input 
+                            *ngIf="isEditMode" 
+                            type="number" 
+                            [(ngModel)]="user.age" 
+                            class="profile-input small"
+                            placeholder="Edad">
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">
+                            <i class="fas fa-weight"></i>
+                            <span>Peso</span>
+                        </div>
+                        <div class="info-value" *ngIf="!isEditMode">{{ user.weight || 70 }} kg</div>
+                        <input 
+                            *ngIf="isEditMode" 
+                            type="number" 
+                            [(ngModel)]="user.weight" 
+                            class="profile-input small"
+                            placeholder="Peso (kg)">
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">
+                            <i class="fas fa-ruler-vertical"></i>
+                            <span>Altura</span>
+                        </div>
+                        <div class="info-value" *ngIf="!isEditMode">{{ user.height || 175 }} cm</div>
+                        <input 
+                            *ngIf="isEditMode" 
+                            type="number" 
+                            [(ngModel)]="user.height" 
+                            class="profile-input small"
+                            placeholder="Altura (cm)">
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">
+                            <i class="fas fa-envelope"></i>
+                            <span>Email</span>
+                        </div>
+                        <div class="info-value" *ngIf="!isEditMode">{{ user.email || 'usuario@ejemplo.com' }}</div>
+                        <input 
+                            *ngIf="isEditMode" 
+                            type="email" 
+                            [(ngModel)]="user.email" 
+                            class="profile-input"
+                            placeholder="Email">
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">
+                            <i class="fas fa-calendar-alt"></i>
+                            <span>Miembro desde</span>
+                        </div>
+                        <div class="info-value">{{ user.memberSince || 'Enero 2024' }}</div>
+                    </div>
+
+                    <div class="info-item">
+                        <div class="info-label">
+                            <i class="fas fa-bullseye"></i>
+                            <span>Objetivo</span>
+                        </div>
+                        <div class="info-value" *ngIf="!isEditMode">{{ user.goal || 'Ganar músculo' }}</div>
+                        <select 
+                            *ngIf="isEditMode" 
+                            [(ngModel)]="user.goal" 
+                            class="profile-input">
+                            <option value="Ganar músculo">Ganar músculo</option>
+                            <option value="Perder peso">Perder peso</option>
+                            <option value="Mantener forma">Mantener forma</option>
+                            <option value="Mejorar resistencia">Mejorar resistencia</option>
+                        </select>
+                    </div>
+                </div>
             </div>
 
-            <mat-divider></mat-divider>
+            <!-- Statistics Card -->
+            <div class="card stats-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-chart-bar"></i> Estadísticas</h2>
+                </div>
+                
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-dumbbell"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value">{{ user.stats?.totalWorkouts || 156 }}</span>
+                            <span class="stat-label">Entrenamientos</span>
+                        </div>
+                    </div>
 
-            <div class="profile-info">
-            <div class="info-item">
-                <span class="label">Edad:</span>
-                <span class="value">{{ user.age }} años</span>
-            </div>
-            <div class="info-item">
-                <span class="label">Peso:</span>
-                <span class="value">{{ user.weight }} kg</span>
-            </div>
-            <div class="info-item">
-                <span class="label">Altura:</span>
-                <span class="value">{{ user.height }} cm</span>
-            </div>
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-list"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value">{{ user.stats?.totalExercises || 1240 }}</span>
+                            <span class="stat-label">Ejercicios</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-weight-hanging"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value">{{ user.stats?.totalWeight || 12500 }}</span>
+                            <span class="stat-label">Peso Total (kg)</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-repeat"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value">{{ user.stats?.totalReps || 8750 }}</span>
+                            <span class="stat-label">Repeticiones</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-fire"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value">{{ user.stats?.streak || 15 }}</span>
+                            <span class="stat-label">Días seguidos</span>
+                        </div>
+                    </div>
+
+                    <div class="stat-item">
+                        <div class="stat-icon">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <span class="stat-value">{{ user.stats?.totalTime || 78 }}</span>
+                            <span class="stat-label">Horas totales</span>
+                        </div>
+                    </div>
+                </div>
             </div>
 
-            <mat-divider></mat-divider>
+            <!-- Achievements Card -->
+            <div class="card achievements-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-trophy"></i> Logros Recientes</h2>
+                </div>
+                
+                <div class="achievements-list">
+                    <div class="achievement-item" *ngFor="let achievement of recentAchievements">
+                        <div class="achievement-icon">
+                            <i class="fas fa-medal"></i>
+                        </div>
+                        <div class="achievement-info">
+                            <h4>{{ achievement.title }}</h4>
+                            <p>{{ achievement.description }}</p>
+                            <span class="achievement-date">{{ achievement.date }}</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
 
-            <div class="stats-section">
-            <h2>Estadísticas Acumuladas</h2>
-            <div class="stats-grid">
-                <div class="stat-card">
-                <mat-icon>fitness_center</mat-icon>
-                <div class="stat-info">
-                    <span class="stat-value">{{ user.stats.totalWorkouts }}</span>
-                    <span class="stat-label">Entrenamientos</span>
+            <!-- Quick Actions Card -->
+            <div class="card actions-card">
+                <div class="card-header">
+                    <h2><i class="fas fa-bolt"></i> Acciones Rápidas</h2>
                 </div>
-                </div>
-                <div class="stat-card">
-                <mat-icon>repeat</mat-icon>
-                <div class="stat-info">
-                    <span class="stat-value">{{ user.stats.totalExercises }}</span>
-                    <span class="stat-label">Ejercicios</span>
-                </div>
-                </div>
-                <div class="stat-card">
-                <mat-icon>scale</mat-icon>
-                <div class="stat-info">
-                    <span class="stat-value">{{ user.stats.totalWeight }}</span>
-                    <span class="stat-label">Peso Total (kg)</span>
-                </div>
-                </div>
-                <div class="stat-card">
-                <mat-icon>format_list_numbered</mat-icon>
-                <div class="stat-info">
-                    <span class="stat-value">{{ user.stats.totalReps }}</span>
-                    <span class="stat-label">Repeticiones</span>
-                </div>
+                
+                <div class="actions-grid">
+                    <button class="action-btn" routerLink="/workouts">
+                        <i class="fas fa-dumbbell"></i>
+                        <span>Nuevo Entrenamiento</span>
+                    </button>
+                    
+                    <button class="action-btn" routerLink="/progress">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Ver Progreso</span>
+                    </button>
+                    
+                    <button class="action-btn" routerLink="/settings">
+                        <i class="fas fa-cog"></i>
+                        <span>Configuración</span>
+                    </button>
+                    
+                    <button class="action-btn" (click)="exportData()">
+                        <i class="fas fa-download"></i>
+                        <span>Exportar Datos</span>
+                    </button>
                 </div>
             </div>
-            </div>
-        </mat-card>
-    </div>
+        </div>
+    </main>
 </div>
