@@ -1,82 +1,278 @@
-<div class="progress-container">
+<div class="progress-container" [class.dark-mode]="isDarkMode">
   <app-sidenav></app-sidenav>
   
-  <main class="progress-content">
-    <header class="progress-header">
-      <h1>Progreso</h1>
-      <div class="progress-controls">
-        <select [(ngModel)]="selectedExercise" class="exercise-select">
-          <option *ngFor="let exercise of exercises" [value]="exercise.id">
-            {{exercise.name}}
-          </option>
-        </select>
-        <div class="time-range-selector">
-          <button 
-            *ngFor="let range of timeRanges"
-            [class.active]="selectedTimeRange === range.id"
-            (click)="selectedTimeRange = range.id">
-            {{range.name}}
-          </button>
+  <main class="progress-content" [class.dark-mode]="isDarkMode">
+    <header class="progress-header" [class.dark-mode]="isDarkMode">
+      <div class="header-content">
+        <h1 [class.dark-mode]="isDarkMode"><i class="fas fa-chart-line" [class.dark-mode]="isDarkMode"></i> Progreso</h1>
+        <p class="welcome-message" [class.dark-mode]="isDarkMode">Analiza tu evolución y rendimiento en cada ejercicio</p>
+      </div>
+      <div class="header-actions">
+        <div class="control-group">
+          <label><i class="fas fa-dumbbell"></i> Ejercicio</label>
+          <select [(ngModel)]="selectedExercise" (ngModelChange)="onExerciseChange()" class="exercise-select">
+            <option *ngFor="let exercise of exercises" [value]="exercise.id">
+              {{exercise.name}}
+            </option>
+          </select>
+        </div>
+        
+        <div class="control-group">
+          <label><i class="fas fa-calendar-alt"></i> Período</label>
+          <div class="time-range-selector">
+            <button 
+              *ngFor="let range of timeRanges"
+              [class.active]="selectedTimeRange === range.id"
+              (click)="onTimeRangeChange(range.id)">
+              {{range.name}}
+            </button>
+          </div>
         </div>
       </div>
     </header>
 
     <div class="progress-grid">
-      <!-- 1RM Card -->
-      <div class="progress-card">
-        <h2>1RM Estimado</h2>
-        <div class="rm-value">
-          <span class="value">{{getExerciseData().current1RM}}</span>
-          <span class="unit">kg</span>
+      <!-- Current Stats Card -->
+      <div class="card stats-overview-card" [class.dark-mode]="isDarkMode" [@slideInUp]>
+        <div class="card-header" [class.dark-mode]="isDarkMode">
+          <h2 [class.dark-mode]="isDarkMode"><i class="fas fa-trophy" [class.dark-mode]="isDarkMode"></i> Estadísticas Actuales</h2>
         </div>
-        <div class="progress-indicator">
-          <div class="progress-bar">
-            <div class="progress" [style.width.%]="getProgressPercentage()"></div>
-          </div>
-          <span class="progress-text">+{{getProgressPercentage().toFixed(1)}}%</span>
-        </div>
-      </div>
-
-      <!-- Weight History Card -->
-      <div class="progress-card">
-        <h2>Historial de Peso</h2>
-        <div class="weight-history">
-          <div class="history-item" *ngFor="let record of getExerciseData().history">
-            <div class="history-date">{{record.date}}</div>
-            <div class="history-details">
-              <span class="weight">{{record.weight}} kg</span>
-              <span class="reps">{{record.reps}} reps</span>
+        
+        <div class="current-stats">
+          <div class="stat-item primary">
+            <div class="stat-icon">
+              <i class="fas fa-weight-hanging"></i>
             </div>
-            <div class="estimated-rm">
-              1RM: {{calculate1RM(record.weight, record.reps).toFixed(1)}} kg
+            <div class="stat-info">
+              <span class="stat-value" [attr.data-value]="getExerciseData().current1RM">
+                {{getExerciseData().current1RM}}
+              </span>
+              <span class="stat-label">1RM Estimado (kg)</span>
             </div>
           </div>
-        </div>
-      </div>
-
-      <!-- Exercise Comparison Card -->
-      <div class="progress-card">
-        <h2>Comparación de Ejercicios</h2>
-        <div class="exercise-comparison">
-          <div class="comparison-item" *ngFor="let exercise of exercises">
-            <span class="exercise-name">{{exercise.name}}</span>
-            <div class="comparison-bar">
-              <div class="bar" [style.width.%]="getComparisonWidth(exercise.id)"></div>
+          
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i class="fas fa-arrow-up"></i>
             </div>
-            <span class="comparison-value">{{getExercise1RM(exercise.id)}} kg</span>
+            <div class="stat-info">
+              <span class="stat-value" [class.positive]="getProgressPercentage() > 0" [class.negative]="getProgressPercentage() < 0">
+                {{getProgressPercentage() > 0 ? '+' : ''}}{{getProgressPercentage().toFixed(1)}}%
+              </span>
+              <span class="stat-label">Progreso</span>
+            </div>
+          </div>
+          
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i class="fas fa-calendar-week"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value">{{getExerciseData().history.length}}</span>
+              <span class="stat-label">Registros</span>
+            </div>
+          </div>
+          
+          <div class="stat-item">
+            <div class="stat-icon">
+              <i class="fas fa-fire"></i>
+            </div>
+            <div class="stat-info">
+              <span class="stat-value">{{getStreak()}}</span>
+              <span class="stat-label">Días activos</span>
+            </div>
           </div>
         </div>
       </div>
 
       <!-- Progress Chart Card -->
-      <div class="progress-card chart-card">
-        <h2>Evolución de Fuerza</h2>
-        <div class="chart-container">
-          <!-- TODO: Implement chart using a charting library -->
-          <div class="chart-placeholder">
-            Gráfico de evolución de fuerza
+      <div class="card chart-card" [@slideInUp]>
+        <div class="card-header">
+          <h2><i class="fas fa-chart-area"></i> Evolución de Fuerza</h2>
+          <div class="chart-controls">
+            <button 
+              [class.active]="chartType === 'line'"
+              (click)="chartType = 'line'">
+              <i class="fas fa-chart-line"></i>
+            </button>
+            <button 
+              [class.active]="chartType === 'bar'"
+              (click)="chartType = 'bar'">
+              <i class="fas fa-chart-bar"></i>
+            </button>
           </div>
         </div>
+        
+        <div class="chart-container" #chartContainer>
+          <canvas #chartCanvas></canvas>
+        </div>
+        
+        <div class="chart-legend">
+          <div class="legend-item">
+            <div class="legend-color primary"></div>
+            <span>1RM Estimado</span>
+          </div>
+          <div class="legend-item">
+            <div class="legend-color secondary"></div>
+            <span>Peso Real</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Weight History Card -->
+      <div class="card history-card" [@slideInUp]>
+        <div class="card-header">
+          <h2><i class="fas fa-history"></i> Historial Reciente</h2>
+          <button class="btn-secondary" (click)="showAllHistory = !showAllHistory">
+            <i class="fas" [class.fa-eye]="!showAllHistory" [class.fa-eye-slash]="showAllHistory"></i>
+            {{showAllHistory ? 'Ocultar' : 'Ver todo'}}
+          </button>
+        </div>
+        
+        <div class="weight-history">
+          <div class="history-item" 
+               *ngFor="let record of getFilteredHistory(); let i = index"
+               [@slideInLeft]="i"
+               [style.animation-delay]="i * 0.1 + 's'">
+            <div class="history-date">
+              <i class="fas fa-calendar"></i>
+              <span>{{formatDate(record.date)}}</span>
+            </div>
+            <div class="history-details">
+              <div class="weight-info">
+                <span class="weight">{{record.weight}} kg</span>
+                <span class="reps">{{record.reps}} reps</span>
+              </div>
+              <div class="rm-info">
+                <span class="estimated-rm">1RM: {{calculate1RM(record.weight, record.reps).toFixed(1)}} kg</span>
+              </div>
+            </div>
+            <div class="history-actions">
+              <button class="btn-icon" (click)="editRecord(record)">
+                <i class="fas fa-edit"></i>
+              </button>
+              <button class="btn-icon danger" (click)="deleteRecord(record)">
+                <i class="fas fa-trash"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+        
+        <button class="btn-primary add-record-btn" (click)="showAddRecordForm = true">
+          <i class="fas fa-plus"></i> Agregar Registro
+        </button>
+      </div>
+
+      <!-- Exercise Comparison Card -->
+      <div class="card comparison-card" [@slideInUp]>
+        <div class="card-header">
+          <h2><i class="fas fa-balance-scale"></i> Comparación de Ejercicios</h2>
+        </div>
+        
+        <div class="exercise-comparison">
+          <div class="comparison-item" 
+               *ngFor="let exercise of exercises; let i = index"
+               [@slideInRight]="i"
+               [style.animation-delay]="i * 0.1 + 's'">
+            <div class="exercise-info">
+              <span class="exercise-name">{{exercise.name}}</span>
+              <span class="exercise-value">{{getExercise1RM(exercise.id)}} kg</span>
+            </div>
+            <div class="comparison-bar">
+              <div class="bar" 
+                   [style.width.%]="getComparisonWidth(exercise.id)"
+                   [class.active]="selectedExercise === exercise.id"></div>
+            </div>
+            <div class="comparison-percentage">
+              {{getComparisonWidth(exercise.id).toFixed(0)}}%
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Goals Card -->
+      <div class="card goals-card" [@slideInUp]>
+        <div class="card-header">
+          <h2><i class="fas fa-bullseye"></i> Objetivos</h2>
+          <button class="btn-secondary" (click)="showGoalForm = !showGoalForm">
+            <i class="fas fa-plus"></i> Nuevo
+          </button>
+        </div>
+        
+        <div class="goals-list">
+          <div class="goal-item" *ngFor="let goal of goals">
+            <div class="goal-info">
+              <h4>{{goal.exercise}}</h4>
+              <p>{{goal.target}} kg</p>
+            </div>
+            <div class="goal-progress">
+              <div class="goal-bar">
+                <div class="goal-fill" [style.width.%]="getGoalProgress(goal)"></div>
+              </div>
+              <span class="goal-percentage">{{getGoalProgress(goal).toFixed(0)}}%</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Personal Records Card -->
+      <div class="card records-card" [@slideInUp]>
+        <div class="card-header">
+          <h2><i class="fas fa-medal"></i> Récords Personales</h2>
+        </div>
+        
+        <div class="records-list">
+          <div class="record-item" *ngFor="let record of personalRecords">
+            <div class="record-icon">
+              <i class="fas fa-trophy"></i>
+            </div>
+            <div class="record-info">
+              <h4>{{record.exercise}}</h4>
+              <p>{{record.weight}} kg • {{record.date}}</p>
+            </div>
+            <div class="record-badge">
+              <span>PR</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Add Record Modal -->
+    <div class="modal" *ngIf="showAddRecordForm" [@fadeIn]>
+      <div class="modal-content">
+        <div class="modal-header">
+          <h3><i class="fas fa-plus-circle"></i> Agregar Registro</h3>
+          <button class="btn-icon" (click)="showAddRecordForm = false">
+            <i class="fas fa-times"></i>
+          </button>
+        </div>
+        
+        <form (ngSubmit)="addRecord()" class="record-form">
+          <div class="form-group">
+            <label><i class="fas fa-calendar"></i> Fecha</label>
+            <input type="date" [(ngModel)]="newRecord.date" name="date" required>
+          </div>
+          
+          <div class="form-group">
+            <label><i class="fas fa-weight-hanging"></i> Peso (kg)</label>
+            <input type="number" [(ngModel)]="newRecord.weight" name="weight" step="0.5" required>
+          </div>
+          
+          <div class="form-group">
+            <label><i class="fas fa-repeat"></i> Repeticiones</label>
+            <input type="number" [(ngModel)]="newRecord.reps" name="reps" min="1" required>
+          </div>
+          
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" (click)="showAddRecordForm = false">
+              <i class="fas fa-times"></i> Cancelar
+            </button>
+            <button type="submit" class="btn-primary">
+              <i class="fas fa-check"></i> Agregar
+            </button>
+          </div>
+        </form>
       </div>
     </div>
   </main>
