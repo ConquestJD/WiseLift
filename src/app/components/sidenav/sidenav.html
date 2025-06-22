@@ -2,6 +2,7 @@
 <button 
   class="hamburger-btn" 
   [class.visible]="isMobile"
+  [class.dark-mode]="isDarkMode"
   (click)="toggleSidenav()"
   aria-label="Toggle navigation menu"
   aria-expanded="isOpen"
@@ -13,6 +14,7 @@
 <div 
   class="sidenav-backdrop" 
   [class.visible]="isMobile && isOpen"
+  [class.dark-mode]="isDarkMode"
   (click)="closeSidenav()"
   aria-hidden="true">
 </div>
@@ -23,16 +25,18 @@
   class="sidenav" 
   [class.collapsed]="!isMobile && isCollapsed"
   [class.mobile-open]="isMobile && isOpen"
+  [class.dark-mode]="isDarkMode"
   role="navigation"
   aria-label="Main navigation">
   
-  <div class="sidenav-header">
+  <div class="sidenav-header" [class.dark-mode]="isDarkMode">
     <div class="logo" [class.collapsed]="!isMobile && isCollapsed">
       <i class="fas fa-dumbbell"></i>
       <span [class.hidden]="!isMobile && isCollapsed">WiseLift</span>
     </div>
     <button 
       class="collapse-btn" 
+      [class.dark-mode]="isDarkMode"
       (click)="toggleSidenav()"
       aria-label="Toggle sidebar"
       [attr.aria-expanded]="!isCollapsed">
@@ -41,6 +45,7 @@
     <button 
       *ngIf="isMobile"
       class="close-btn" 
+      [class.dark-mode]="isDarkMode"
       (click)="closeSidenav()"
       aria-label="Close navigation menu">
       <i class="fas fa-times"></i>
@@ -48,43 +53,47 @@
   </div>
 
   <div class="nav-links">
-    <a routerLink="/dashboard" routerLinkActive="active" class="nav-link" role="menuitem">
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-link" [class.dark-mode]="isDarkMode" role="menuitem">
       <i class="fas fa-chart-line"></i>
       <span [class.hidden]="!isMobile && isCollapsed">Dashboard</span>
     </a>
-    <a routerLink="/progress" routerLinkActive="active" class="nav-link" role="menuitem">
+    <a routerLink="/progress" routerLinkActive="active" class="nav-link" [class.dark-mode]="isDarkMode" role="menuitem">
       <i class="fas fa-chart-bar"></i>
       <span [class.hidden]="!isMobile && isCollapsed">Progress</span>
     </a>
-    <a routerLink="/workouts" routerLinkActive="active" class="nav-link" role="menuitem">
+    <a routerLink="/workouts" routerLinkActive="active" class="nav-link" [class.dark-mode]="isDarkMode" role="menuitem">
       <i class="fas fa-dumbbell"></i>
       <span [class.hidden]="!isMobile && isCollapsed">Workouts</span>
     </a>
   </div>
 
-  <div class="user-card" [class.collapsed]="!isMobile && isCollapsed">
-    <div class="user-info" (click)="toggleUserMenu()" role="button" tabindex="0">
+  <div class="user-card" [class.collapsed]="!isMobile && isCollapsed" [class.dark-mode]="isDarkMode">
+    <div class="user-info" [class.dark-mode]="isDarkMode" (click)="toggleUserMenu()" role="button" tabindex="0">
       <div class="user-avatar">
         <i class="fas fa-user"></i>
       </div>
       <div class="user-details" [class.hidden]="!isMobile && isCollapsed">
-        <h4>John Doe</h4>
-        <p>Level 5</p>
+        <h4 [class.dark-mode]="isDarkMode">John Doe</h4>
+        <p [class.dark-mode]="isDarkMode">Level 5</p>
       </div>
     </div>
     
-    <div class="user-menu" *ngIf="showUserMenu && (!isMobile || !isCollapsed)" role="menu">
-      <a routerLink="/profile" class="menu-item" role="menuitem">
+    <div class="user-menu" 
+         [class.dark-mode]="isDarkMode" 
+         [class.show]="showUserMenu" 
+         *ngIf="showUserMenu" 
+         role="menu">
+      <a routerLink="/profile" class="menu-item" [class.dark-mode]="isDarkMode" role="menuitem" (click)="closeSidenav()">
         <i class="fas fa-user-circle"></i>
-        <span>Profile</span>
+        <span>Perfil</span>
       </a>
-      <a routerLink="/settings" class="menu-item" role="menuitem">
+      <a routerLink="/settings" class="menu-item" [class.dark-mode]="isDarkMode" role="menuitem" (click)="closeSidenav()">
         <i class="fas fa-cog"></i>
-        <span>Settings</span>
+        <span>Configuración</span>
       </a>
-      <button class="menu-item" (click)="logout()" role="menuitem">
+      <button class="menu-item" [class.dark-mode]="isDarkMode" (click)="logout()" role="menuitem">
         <i class="fas fa-sign-out-alt"></i>
-        <span>Logout</span>
+        <span>Cerrar Sesión</span>
       </button>
     </div>
   </div>
