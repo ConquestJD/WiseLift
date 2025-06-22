@@ -1,0 +1,117 @@
+<div class="settings-container">
+  <app-sidenav></app-sidenav>
+  
+  <main class="settings-content">
+    <header class="settings-header">
+      <h1>Configuración</h1>
+    </header>
+
+    <div class="settings-grid">
+      <!-- Units Section -->
+      <div class="settings-card">
+        <h2>Unidades de Medida</h2>
+        <div class="settings-option">
+          <label>Unidad de peso</label>
+          <div class="toggle-group">
+            <button 
+              [class.active]="settings.units === 'kg'"
+              (click)="settings.units = 'kg'">
+              kg
+            </button>
+            <button 
+              [class.active]="settings.units === 'lbs'"
+              (click)="settings.units = 'lbs'">
+              lbs
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Language Section -->
+      <div class="settings-card">
+        <h2>Idioma</h2>
+        <div class="settings-option">
+          <label>Seleccionar idioma</label>
+          <select [(ngModel)]="settings.language">
+            <option value="es">Español</option>
+            <option value="en">English</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Theme Section -->
+      <div class="settings-card">
+        <h2>Apariencia</h2>
+        <div class="settings-option">
+          <label>Modo</label>
+          <div class="toggle-group">
+            <button 
+              [class.active]="settings.theme === 'light'"
+              (click)="toggleTheme()">
+              Claro
+            </button>
+            <button 
+              [class.active]="settings.theme === 'dark'"
+              (click)="toggleTheme()">
+              Oscuro
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notifications Section -->
+      <div class="settings-card">
+        <h2>Notificaciones</h2>
+        <div class="settings-option">
+          <label>Notificaciones por correo</label>
+          <div class="toggle-switch" [class.active]="settings.notifications.email" (click)="toggleNotification('email')">
+            <div class="toggle-slider"></div>
+          </div>
+        </div>
+        <div class="settings-option">
+          <label>Notificaciones en la app</label>
+          <div class="toggle-switch" [class.active]="settings.notifications.app" (click)="toggleNotification('app')">
+            <div class="toggle-slider"></div>
+          </div>
+        </div>
+        <div class="settings-option">
+          <label>Alertas de inactividad</label>
+          <div class="toggle-switch" [class.active]="settings.notifications.inactivityAlert" (click)="toggleNotification('inactivityAlert')">
+            <div class="toggle-slider"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- External Connections Section -->
+      <div class="settings-card">
+        <h2>Conexiones Externas</h2>
+        <div class="settings-option">
+          <label>Google Fit</label>
+          <div class="toggle-switch" [class.active]="settings.externalConnections.googleFit" (click)="toggleExternalConnection('googleFit')">
+            <div class="toggle-slider"></div>
+          </div>
+        </div>
+        <div class="settings-option">
+          <label>Apple Health</label>
+          <div class="toggle-switch" [class.active]="settings.externalConnections.appleHealth" (click)="toggleExternalConnection('appleHealth')">
+            <div class="toggle-slider"></div>
+          </div>
+        </div>
+        <div class="settings-option">
+          <label>Strava</label>
+          <div class="toggle-switch" [class.active]="settings.externalConnections.strava" (click)="toggleExternalConnection('strava')">
+            <div class="toggle-slider"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Danger Zone -->
+      <div class="settings-card danger-zone">
+        <h2>Zona de Peligro</h2>
+        <button class="delete-account-btn" (click)="deleteAccount()">
+          Eliminar Cuenta
+        </button>
+      </div>
+    </div>
+  </main>
+</div> 

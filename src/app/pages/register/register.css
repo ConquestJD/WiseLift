@@ -1,0 +1,131 @@
+.register-container {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0;
+  padding: 0;
+}
+
+.register-form {
+  background: #fff;
+  border-radius: 1.25rem;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 4px 32px rgba(15, 23, 42, 0.08);
+  width: 100%;
+  max-width: 370px;
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+}
+
+.register-form h2 {
+  color: #0F172A;
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+.brand {
+  color: #22D3EE;
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.form-group label {
+  color: #111827;
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+.form-group input {
+  padding: 0.7rem 1rem;
+  border: 1px solid #e5e7eb;
+  border-radius: 0.5rem;
+  font-size: 1rem;
+  background: #F8FAFC;
+  color: #111827;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.form-group input:focus {
+  border: 1.5px solid #22D3EE;
+}
+
+.btn-primary {
+  background: #0F172A;
+  color: #fff;
+  border: none;
+  border-radius: 0.5rem;
+  padding: 0.8rem 0;
+  font-size: 1.1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-primary:hover {
+  background: #1e293b;
+}
+
+.divider {
+  text-align: center;
+  color: #94a3b8;
+  margin: 0.5rem 0;
+  font-size: 0.95rem;
+}
+
+.btn-google {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background: #fff;
+  border: 1.5px solid #22D3EE;
+  color: #0F172A;
+  border-radius: 0.5rem;
+  padding: 0.7rem 0;
+  font-size: 1.05rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s, border 0.2s;
+}
+
+.btn-google:hover {
+  background: #e0f7fa;
+  border: 1.5px solid #0F172A;
+}
+
+.btn-google img {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.login-link {
+  text-align: center;
+  color: #64748b;
+  font-size: 0.98rem;
+}
+
+.login-link a {
+  color: #22D3EE;
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.login-link a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 500px) {
+  .register-form {
+    padding: 1.5rem 0.5rem;
+    max-width: 98vw;
+  }
+}

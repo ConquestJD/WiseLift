@@ -1,0 +1,33 @@
+<div class="exercise-item">
+  <div class="exercise-info" (click)="showDetails = !showDetails">
+    <h3>{{exercise.name}}</h3>
+    <div class="exercise-details">
+      <span>{{exercise.series.length}} series</span>
+    </div>
+  </div>
+  
+  <div class="exercise-actions">
+    <button class="delete-btn" (click)="onDelete()">
+      <i class="fas fa-trash"></i>
+    </button>
+  </div>
+
+  <div class="series-table" *ngIf="showDetails">
+    <table>
+      <thead>
+        <tr>
+          <th>Serie</th>
+          <th>Reps</th>
+          <th>Peso (kg)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let serie of exercise.series; let i = index">
+          <td>{{i + 1}}</td>
+          <td>{{serie.reps}}</td>
+          <td>{{serie.weight}}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+</div>

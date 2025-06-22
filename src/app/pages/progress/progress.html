@@ -1,0 +1,83 @@
+<div class="progress-container">
+  <app-sidenav></app-sidenav>
+  
+  <main class="progress-content">
+    <header class="progress-header">
+      <h1>Progreso</h1>
+      <div class="progress-controls">
+        <select [(ngModel)]="selectedExercise" class="exercise-select">
+          <option *ngFor="let exercise of exercises" [value]="exercise.id">
+            {{exercise.name}}
+          </option>
+        </select>
+        <div class="time-range-selector">
+          <button 
+            *ngFor="let range of timeRanges"
+            [class.active]="selectedTimeRange === range.id"
+            (click)="selectedTimeRange = range.id">
+            {{range.name}}
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="progress-grid">
+      <!-- 1RM Card -->
+      <div class="progress-card">
+        <h2>1RM Estimado</h2>
+        <div class="rm-value">
+          <span class="value">{{getExerciseData().current1RM}}</span>
+          <span class="unit">kg</span>
+        </div>
+        <div class="progress-indicator">
+          <div class="progress-bar">
+            <div class="progress" [style.width.%]="getProgressPercentage()"></div>
+          </div>
+          <span class="progress-text">+{{getProgressPercentage().toFixed(1)}}%</span>
+        </div>
+      </div>
+
+      <!-- Weight History Card -->
+      <div class="progress-card">
+        <h2>Historial de Peso</h2>
+        <div class="weight-history">
+          <div class="history-item" *ngFor="let record of getExerciseData().history">
+            <div class="history-date">{{record.date}}</div>
+            <div class="history-details">
+              <span class="weight">{{record.weight}} kg</span>
+              <span class="reps">{{record.reps}} reps</span>
+            </div>
+            <div class="estimated-rm">
+              1RM: {{calculate1RM(record.weight, record.reps).toFixed(1)}} kg
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Exercise Comparison Card -->
+      <div class="progress-card">
+        <h2>Comparación de Ejercicios</h2>
+        <div class="exercise-comparison">
+          <div class="comparison-item" *ngFor="let exercise of exercises">
+            <span class="exercise-name">{{exercise.name}}</span>
+            <div class="comparison-bar">
+              <div class="bar" [style.width.%]="getComparisonWidth(exercise.id)"></div>
+            </div>
+            <span class="comparison-value">{{getExercise1RM(exercise.id)}} kg</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Progress Chart Card -->
+      <div class="progress-card chart-card">
+        <h2>Evolución de Fuerza</h2>
+        <div class="chart-container">
+          <!-- TODO: Implement chart using a charting library -->
+          <div class="chart-placeholder">
+            Gráfico de evolución de fuerza
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>

@@ -1,0 +1,91 @@
+<!-- Hamburger Button (Mobile Only) -->
+<button 
+  class="hamburger-btn" 
+  [class.visible]="isMobile"
+  (click)="toggleSidenav()"
+  aria-label="Toggle navigation menu"
+  aria-expanded="isOpen"
+  aria-controls="sidenav">
+  <i class="fas fa-bars"></i>
+</button>
+
+<!-- Backdrop (Mobile Only) -->
+<div 
+  class="sidenav-backdrop" 
+  [class.visible]="isMobile && isOpen"
+  (click)="closeSidenav()"
+  aria-hidden="true">
+</div>
+
+<!-- Sidenav -->
+<nav 
+  id="sidenav"
+  class="sidenav" 
+  [class.collapsed]="!isMobile && isCollapsed"
+  [class.mobile-open]="isMobile && isOpen"
+  role="navigation"
+  aria-label="Main navigation">
+  
+  <div class="sidenav-header">
+    <div class="logo" [class.collapsed]="!isMobile && isCollapsed">
+      <i class="fas fa-dumbbell"></i>
+      <span [class.hidden]="!isMobile && isCollapsed">WiseLift</span>
+    </div>
+    <button 
+      class="collapse-btn" 
+      (click)="toggleSidenav()"
+      aria-label="Toggle sidebar"
+      [attr.aria-expanded]="!isCollapsed">
+      <i class="fas" [class.fa-chevron-left]="!isCollapsed" [class.fa-chevron-right]="isCollapsed"></i>
+    </button>
+    <button 
+      *ngIf="isMobile"
+      class="close-btn" 
+      (click)="closeSidenav()"
+      aria-label="Close navigation menu">
+      <i class="fas fa-times"></i>
+    </button>
+  </div>
+
+  <div class="nav-links">
+    <a routerLink="/dashboard" routerLinkActive="active" class="nav-link" role="menuitem">
+      <i class="fas fa-chart-line"></i>
+      <span [class.hidden]="!isMobile && isCollapsed">Dashboard</span>
+    </a>
+    <a routerLink="/progress" routerLinkActive="active" class="nav-link" role="menuitem">
+      <i class="fas fa-chart-bar"></i>
+      <span [class.hidden]="!isMobile && isCollapsed">Progress</span>
+    </a>
+    <a routerLink="/workouts" routerLinkActive="active" class="nav-link" role="menuitem">
+      <i class="fas fa-dumbbell"></i>
+      <span [class.hidden]="!isMobile && isCollapsed">Workouts</span>
+    </a>
+  </div>
+
+  <div class="user-card" [class.collapsed]="!isMobile && isCollapsed">
+    <div class="user-info" (click)="toggleUserMenu()" role="button" tabindex="0">
+      <div class="user-avatar">
+        <i class="fas fa-user"></i>
+      </div>
+      <div class="user-details" [class.hidden]="!isMobile && isCollapsed">
+        <h4>John Doe</h4>
+        <p>Level 5</p>
+      </div>
+    </div>
+    
+    <div class="user-menu" *ngIf="showUserMenu && (!isMobile || !isCollapsed)" role="menu">
+      <a routerLink="/profile" class="menu-item" role="menuitem">
+        <i class="fas fa-user-circle"></i>
+        <span>Profile</span>
+      </a>
+      <a routerLink="/settings" class="menu-item" role="menuitem">
+        <i class="fas fa-cog"></i>
+        <span>Settings</span>
+      </a>
+      <button class="menu-item" (click)="logout()" role="menuitem">
+        <i class="fas fa-sign-out-alt"></i>
+        <span>Logout</span>
+      </button>
+    </div>
+  </div>
+</nav> 

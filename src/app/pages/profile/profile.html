@@ -1,0 +1,70 @@
+<div class="profile-container">
+    <app-sidenav></app-sidenav>
+    <div class="profile-content">
+        <mat-card class="profile-card">
+            <div class="profile-header">
+            <div class="avatar-container">
+                <img [src]="user.avatar" alt="Profile Avatar" class="profile-avatar">
+                <button mat-icon-button class="change-avatar-btn" (click)="triggerFileInput()">
+                <mat-icon>photo_camera</mat-icon>
+                </button>
+                <input type="file" id="avatarInput" hidden (change)="onFileSelected($event)" accept="image/*">
+            </div>
+            <h1>{{ user.name }}</h1>
+            </div>
+
+            <mat-divider></mat-divider>
+
+            <div class="profile-info">
+            <div class="info-item">
+                <span class="label">Edad:</span>
+                <span class="value">{{ user.age }} años</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Peso:</span>
+                <span class="value">{{ user.weight }} kg</span>
+            </div>
+            <div class="info-item">
+                <span class="label">Altura:</span>
+                <span class="value">{{ user.height }} cm</span>
+            </div>
+            </div>
+
+            <mat-divider></mat-divider>
+
+            <div class="stats-section">
+            <h2>Estadísticas Acumuladas</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                <mat-icon>fitness_center</mat-icon>
+                <div class="stat-info">
+                    <span class="stat-value">{{ user.stats.totalWorkouts }}</span>
+                    <span class="stat-label">Entrenamientos</span>
+                </div>
+                </div>
+                <div class="stat-card">
+                <mat-icon>repeat</mat-icon>
+                <div class="stat-info">
+                    <span class="stat-value">{{ user.stats.totalExercises }}</span>
+                    <span class="stat-label">Ejercicios</span>
+                </div>
+                </div>
+                <div class="stat-card">
+                <mat-icon>scale</mat-icon>
+                <div class="stat-info">
+                    <span class="stat-value">{{ user.stats.totalWeight }}</span>
+                    <span class="stat-label">Peso Total (kg)</span>
+                </div>
+                </div>
+                <div class="stat-card">
+                <mat-icon>format_list_numbered</mat-icon>
+                <div class="stat-info">
+                    <span class="stat-value">{{ user.stats.totalReps }}</span>
+                    <span class="stat-label">Repeticiones</span>
+                </div>
+                </div>
+            </div>
+            </div>
+        </mat-card>
+    </div>
+</div>

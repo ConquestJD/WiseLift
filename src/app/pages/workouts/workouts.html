@@ -1,0 +1,154 @@
+<div class="workouts-container">
+  <app-sidenav></app-sidenav>
+  
+  <main class="workouts-content">
+    <header class="workouts-header">
+      <h1><i class="fas fa-dumbbell"></i> Entrenamientos</h1>
+      <button class="btn-primary" (click)="showNewWorkoutForm = true">
+        <i class="fas fa-plus"></i> Nuevo Entrenamiento
+      </button>
+    </header>
+
+    <!-- New Workout Form -->
+    <div class="modal" *ngIf="showNewWorkoutForm">
+      <div class="modal-content">
+        <h2>Nuevo Entrenamiento</h2>
+        <form [formGroup]="workoutForm" (ngSubmit)="addWorkout()">
+          <div class="form-group">
+            <label for="date">Fecha</label>
+            <input type="date" id="date" formControlName="date" required>
+          </div>
+          <div class="form-group">
+            <label for="type">Tipo de Entrenamiento</label>
+            <select id="type" formControlName="type" required>
+              <option value="">Seleccionar tipo</option>
+              <option *ngFor="let type of workoutTypes" [value]="type">{{type}}</option>
+            </select>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" (click)="showNewWorkoutForm = false">
+              <i class="fas fa-times"></i> Cancelar
+            </button>
+            <button type="submit" class="btn-primary" [disabled]="!workoutForm.valid">
+              <i class="fas fa-check"></i> Crear
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="workouts-grid">
+      <!-- Workouts List -->
+      <div class="workouts-list">
+        <h2>Historial de Entrenamientos</h2>
+        <div class="workout-cards">
+          <app-workout-card
+            *ngFor="let workout of workouts"
+            [workout]="workout"
+            [isSelected]="selectedWorkout?.id === workout.id"
+            (select)="editWorkout($event)"
+            (delete)="deleteWorkout($event)">
+          </app-workout-card>
+        </div>
+      </div>
+
+      <!-- Selected Workout Details -->
+      <div class="workout-details" *ngIf="selectedWorkout">
+        <div class="details-header">
+          <h2>{{selectedWorkout.type}}</h2>
+          <span class="workout-date">{{selectedWorkout.date}}</span>
+        </div>
+
+        <!-- Exercise List -->
+        <div class="exercises-list">
+          <app-exercise-item
+            *ngFor="let exercise of selectedWorkout.exercises; let i = index"
+            [exercise]="exercise"
+            [onDelete]="deleteExercise.bind(this, selectedWorkout.id, i)">
+          </app-exercise-item>
+        </div>
+
+        <!-- Add Exercise Form -->
+        <form [formGroup]="exerciseForm" (ngSubmit)="addExercise()" class="add-exercise-form">
+          <div class="form-group">
+            <label for="exerciseName">Nombre del Ejercicio</label>
+            <ng-container *ngIf="!selectedWorkout">
+              <div class="exercise-placeholder">
+                <i class="material-icons">info</i>
+                <span>Selecciona primero un entrenamiento</span>
+              </div>
+            </ng-container>
+            
+            <ng-container *ngIf="selectedWorkout">
+              <ng-select
+                [items]="exerciseOptionsByType[selectedWorkout.type]"
+                [clearable]="true"
+                [searchable]="true"
+                [addTag]="true"
+                [addTagText]="'Agregar ejercicio personalizado'"
+                [loading]="false"
+                [typeToSearchText]="'Escribe para buscar...'"
+                formControlName="name"
+                required>
+                <ng-template ng-option-tmp let-item="item">
+                  <i class="material-icons">fitness_center</i>
+                  {{item}}
+                </ng-template>
+              </ng-select>
+            </ng-container>
+          </div>
+          
+          <div formArrayName="series">
+            <div *ngFor="let series of seriesArray.controls; let i = index" [formGroupName]="i" class="series-form">
+              <h4>
+                <i class="material-icons">fitness_center</i>
+                Serie {{i + 1}}
+              </h4>
+              <div class="form-row">
+                <div class="form-group">
+                  <label [for]="'reps' + i">
+                    <i class="material-icons">repeat</i>
+                    Repeticiones
+                  </label>
+                  <input 
+                    type="number" 
+                    [id]="'reps' + i"
+                    placeholder="Número de repeticiones" 
+                    formControlName="reps" 
+                    required>
+                </div>
+                <div class="form-group">
+                  <label [for]="'weight' + i">
+                    <i class="material-icons">scale</i>
+                    Peso (kg)
+                  </label>
+                  <input 
+                    type="number" 
+                    [id]="'weight' + i"
+                    placeholder="Peso en kilogramos" 
+                    formControlName="weight" 
+                    required>
+                </div>
+                <button type="button" class="btn-secondary" (click)="removeSeries(i)" *ngIf="seriesArray.length > 1">
+                  <i class="material-icons">remove_circle</i>
+                  Eliminar Serie
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-secondary" (click)="addSeries()">
+              <i class="material-icons">add_circle</i>
+              Agregar Serie
+            </button>
+            <button type="submit" class="btn-primary" [disabled]="!exerciseForm.valid">
+              <i class="material-icons">add</i>
+              Agregar Ejercicio
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+</div>
