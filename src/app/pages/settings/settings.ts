@@ -1,4 +1,4 @@
-import { Component } from '@angular/core';
+import { Component, OnInit, OnDestroy } from '@angular/core';
 import { CommonModule } from '@angular/common';
 import { FormsModule } from '@angular/forms';
 import { Sidenav } from '../../components/sidenav/sidenav';
@@ -10,7 +10,7 @@ import { Sidenav } from '../../components/sidenav/sidenav';
   templateUrl: './settings.html',
   styleUrl: './settings.css'
 })
-export class Settings {
+export class Settings implements OnInit, OnDestroy {
   settings = {
     units: 'kg',
     language: 'es',
@@ -27,9 +27,48 @@ export class Settings {
     }
   };
 
+  isDarkMode = false;
+
+  ngOnInit() {
+    // Load theme from localStorage if available
+    if (typeof localStorage !== 'undefined') {
+      const savedTheme = localStorage.getItem('theme');
+      if (savedTheme) {
+        this.settings.theme = savedTheme;
+        this.isDarkMode = savedTheme === 'dark';
+        this.applyBodyTheme();
+      }
+    }
+  }
+
+  ngOnDestroy() {
+    // Clean up body theme class when component is destroyed
+    if (typeof document !== 'undefined') {
+      document.body.classList.remove('dark-mode');
+    }
+  }
+
   toggleTheme() {
     this.settings.theme = this.settings.theme === 'light' ? 'dark' : 'light';
-    // TODO: Implement theme switching logic
+    this.isDarkMode = this.settings.theme === 'dark';
+    
+    // Save theme preference to localStorage
+    if (typeof localStorage !== 'undefined') {
+      localStorage.setItem('theme', this.settings.theme);
+    }
+    
+    // Apply theme to body
+    this.applyBodyTheme();
+  }
+
+  private applyBodyTheme() {
+    if (typeof document === 'undefined') return;
+
+    if (this.isDarkMode) {
+      document.body.classList.add('dark-mode');
+    } else {
+      document.body.classList.remove('dark-mode');
+    }
   }
 
   toggleNotification(type: 'email' | 'app' | 'inactivityAlert') {

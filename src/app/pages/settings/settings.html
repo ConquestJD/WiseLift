@@ -1,25 +1,32 @@
-<div class="settings-container">
+<div class="settings-container" [class.dark-mode]="isDarkMode">
   <app-sidenav></app-sidenav>
   
-  <main class="settings-content">
-    <header class="settings-header">
-      <h1>Configuración</h1>
+  <main class="settings-content" [class.dark-mode]="isDarkMode">
+    <header class="settings-header" [class.dark-mode]="isDarkMode">
+      <div class="header-content">
+        <h1 [class.dark-mode]="isDarkMode"><i class="fas fa-cog" [class.dark-mode]="isDarkMode"></i> Configuración</h1>
+        <p class="welcome-message" [class.dark-mode]="isDarkMode">Personaliza tu experiencia y ajusta las preferencias de la aplicación</p>
+      </div>
     </header>
 
     <div class="settings-grid">
       <!-- Units Section -->
-      <div class="settings-card">
-        <h2>Unidades de Medida</h2>
-        <div class="settings-option">
-          <label>Unidad de peso</label>
-          <div class="toggle-group">
+      <div class="settings-card" [class.dark-mode]="isDarkMode">
+        <div class="card-header" [class.dark-mode]="isDarkMode">
+          <h2 [class.dark-mode]="isDarkMode"><i class="fas fa-balance-scale" [class.dark-mode]="isDarkMode"></i> Unidades de Medida</h2>
+        </div>
+        <div class="settings-option" [class.dark-mode]="isDarkMode">
+          <label [class.dark-mode]="isDarkMode">Unidad de peso</label>
+          <div class="toggle-group" [class.dark-mode]="isDarkMode">
             <button 
               [class.active]="settings.units === 'kg'"
+              [class.dark-mode]="isDarkMode"
               (click)="settings.units = 'kg'">
               kg
             </button>
             <button 
               [class.active]="settings.units === 'lbs'"
+              [class.dark-mode]="isDarkMode"
               (click)="settings.units = 'lbs'">
               lbs
             </button>
@@ -28,11 +35,13 @@
       </div>
 
       <!-- Language Section -->
-      <div class="settings-card">
-        <h2>Idioma</h2>
-        <div class="settings-option">
-          <label>Seleccionar idioma</label>
-          <select [(ngModel)]="settings.language">
+      <div class="settings-card" [class.dark-mode]="isDarkMode">
+        <div class="card-header" [class.dark-mode]="isDarkMode">
+          <h2 [class.dark-mode]="isDarkMode"><i class="fas fa-globe" [class.dark-mode]="isDarkMode"></i> Idioma</h2>
+        </div>
+        <div class="settings-option" [class.dark-mode]="isDarkMode">
+          <label [class.dark-mode]="isDarkMode">Seleccionar idioma</label>
+          <select [(ngModel)]="settings.language" [class.dark-mode]="isDarkMode">
             <option value="es">Español</option>
             <option value="en">English</option>
           </select>
@@ -40,18 +49,22 @@
       </div>
 
       <!-- Theme Section -->
-      <div class="settings-card">
-        <h2>Apariencia</h2>
-        <div class="settings-option">
-          <label>Modo</label>
-          <div class="toggle-group">
+      <div class="settings-card" [class.dark-mode]="isDarkMode">
+        <div class="card-header" [class.dark-mode]="isDarkMode">
+          <h2 [class.dark-mode]="isDarkMode"><i class="fas fa-palette" [class.dark-mode]="isDarkMode"></i> Apariencia</h2>
+        </div>
+        <div class="settings-option" [class.dark-mode]="isDarkMode">
+          <label [class.dark-mode]="isDarkMode">Modo</label>
+          <div class="toggle-group" [class.dark-mode]="isDarkMode">
             <button 
               [class.active]="settings.theme === 'light'"
+              [class.dark-mode]="isDarkMode"
               (click)="toggleTheme()">
               Claro
             </button>
             <button 
               [class.active]="settings.theme === 'dark'"
+              [class.dark-mode]="isDarkMode"
               (click)="toggleTheme()">
               Oscuro
             </button>
@@ -60,55 +73,37 @@
       </div>
 
       <!-- Notifications Section -->
-      <div class="settings-card">
-        <h2>Notificaciones</h2>
-        <div class="settings-option">
-          <label>Notificaciones por correo</label>
-          <div class="toggle-switch" [class.active]="settings.notifications.email" (click)="toggleNotification('email')">
-            <div class="toggle-slider"></div>
+      <div class="settings-card" [class.dark-mode]="isDarkMode">
+        <div class="card-header" [class.dark-mode]="isDarkMode">
+          <h2 [class.dark-mode]="isDarkMode"><i class="fas fa-bell" [class.dark-mode]="isDarkMode"></i> Notificaciones</h2>
+        </div>
+        <div class="settings-option" [class.dark-mode]="isDarkMode">
+          <label [class.dark-mode]="isDarkMode">Notificaciones por correo</label>
+          <div class="toggle-switch" [class.active]="settings.notifications.email" [class.dark-mode]="isDarkMode" (click)="toggleNotification('email')">
+            <div class="toggle-slider" [class.dark-mode]="isDarkMode"></div>
           </div>
         </div>
-        <div class="settings-option">
-          <label>Notificaciones en la app</label>
-          <div class="toggle-switch" [class.active]="settings.notifications.app" (click)="toggleNotification('app')">
-            <div class="toggle-slider"></div>
+        <div class="settings-option" [class.dark-mode]="isDarkMode">
+          <label [class.dark-mode]="isDarkMode">Notificaciones en la app</label>
+          <div class="toggle-switch" [class.active]="settings.notifications.app" [class.dark-mode]="isDarkMode" (click)="toggleNotification('app')">
+            <div class="toggle-slider" [class.dark-mode]="isDarkMode"></div>
           </div>
         </div>
-        <div class="settings-option">
-          <label>Alertas de inactividad</label>
-          <div class="toggle-switch" [class.active]="settings.notifications.inactivityAlert" (click)="toggleNotification('inactivityAlert')">
-            <div class="toggle-slider"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- External Connections Section -->
-      <div class="settings-card">
-        <h2>Conexiones Externas</h2>
-        <div class="settings-option">
-          <label>Google Fit</label>
-          <div class="toggle-switch" [class.active]="settings.externalConnections.googleFit" (click)="toggleExternalConnection('googleFit')">
-            <div class="toggle-slider"></div>
-          </div>
-        </div>
-        <div class="settings-option">
-          <label>Apple Health</label>
-          <div class="toggle-switch" [class.active]="settings.externalConnections.appleHealth" (click)="toggleExternalConnection('appleHealth')">
-            <div class="toggle-slider"></div>
-          </div>
-        </div>
-        <div class="settings-option">
-          <label>Strava</label>
-          <div class="toggle-switch" [class.active]="settings.externalConnections.strava" (click)="toggleExternalConnection('strava')">
-            <div class="toggle-slider"></div>
+        <div class="settings-option" [class.dark-mode]="isDarkMode">
+          <label [class.dark-mode]="isDarkMode">Alertas de inactividad</label>
+          <div class="toggle-switch" [class.active]="settings.notifications.inactivityAlert" [class.dark-mode]="isDarkMode" (click)="toggleNotification('inactivityAlert')">
+            <div class="toggle-slider" [class.dark-mode]="isDarkMode"></div>
           </div>
         </div>
       </div>
 
       <!-- Danger Zone -->
-      <div class="settings-card danger-zone">
-        <h2>Zona de Peligro</h2>
-        <button class="delete-account-btn" (click)="deleteAccount()">
+      <div class="settings-card danger-zone" [class.dark-mode]="isDarkMode">
+        <div class="card-header" [class.dark-mode]="isDarkMode">
+          <h2 [class.dark-mode]="isDarkMode"><i class="fas fa-exclamation-triangle" [class.dark-mode]="isDarkMode"></i> Zona de Peligro</h2>
+        </div>
+        <button class="delete-account-btn" [class.dark-mode]="isDarkMode" (click)="deleteAccount()">
+          <i class="fas fa-trash"></i>
           Eliminar Cuenta
         </button>
       </div>
